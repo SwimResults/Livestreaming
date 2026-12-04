@@ -3,6 +3,7 @@
 :root {
     --lane-team-width: 370px;
     --lane-time-width: 170px;
+    --mr-slash-shift: 10px;
 }
 
 .lane {

@@ -3,35 +3,39 @@
 :root {
     --lane-team-width: 370px;
     --lane-time-width: 170px;
-}
+    --mr-slash-shift: 10px;
 
-.summary {
-    background-color: var(--mr-bg);
+    /* transparent background, slightly see-through rows */
+    --mr-row: rgba(28, 28, 28, 0.88);
+    --mr-row-alt: rgba(18, 18, 18, 0.88);
+    --mr-name-bg: rgba(48, 48, 48, 0.75);
+    --mr-header-bg: rgba(34, 34, 34, 0.92);
+    --mr-footer-bg: rgba(20, 20, 20, 0.88);
 }
 
 .summary-header {
     width: calc(100% - 48px);
     padding: 14px 24px;
     border-radius: 0;
-    background-color: var(--mr-header);
+    background-color: var(--mr-header-bg);
     color: var(--mr-text);
     font-family: var(--mr-font);
     letter-spacing: var(--mr-spacing);
     text-transform: uppercase;
-    border-bottom: 4px solid var(--mr-bg);
+    margin-bottom: 4px;
 }
 
 /* event number: red box with green slash */
 .event {
     background: linear-gradient(105deg,
-        var(--mr-red) 0 calc(100% - 16px),
-        transparent 0 calc(100% - 11px),
-        var(--mr-green) 0 calc(100% - 4px),
+        var(--mr-red) 0 calc(100% - 32px),
+        transparent 0 calc(100% - 26px),
+        var(--mr-green) 0 calc(100% - 17px),
         transparent 0);
     color: var(--mr-text);
     border-radius: 0;
-    width: 76px;
-    padding-right: 10px;
+    width: 84px;
+    padding-right: 22px;
     box-sizing: border-box;
     font-family: var(--mr-font);
     font-weight: bold;
@@ -56,11 +60,11 @@
 .logo-box {
     border-left: none;
     margin: -14px -24px -14px 0;
-    padding: 12px 24px 12px 44px;
+    padding: 12px 24px 12px 66px;
     background: linear-gradient(105deg,
-        transparent 0 14px,
-        var(--mr-green) 0 24px,
-        transparent 0 30px,
+        transparent 0 32px,
+        var(--mr-green) 0 42px,
+        transparent 0 48px,
         var(--mr-red) 0);
 }
 
@@ -76,8 +80,7 @@
 
 /* rows */
 .summary .lane {
-    margin: 0;
-    border-bottom: 2px solid var(--mr-bg);
+    margin: 0 0 2px 0;
 }
 
 .summary .lane:nth-of-type(even) {
@@ -90,7 +93,7 @@
 
 /* footer: dark strip, red line left, green line right */
 .summary-footer {
-    background-color: var(--mr-bg);
+    background-color: var(--mr-footer-bg);
     color: var(--mr-text);
     font-family: var(--mr-font);
     letter-spacing: var(--mr-spacing);

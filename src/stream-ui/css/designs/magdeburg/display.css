@@ -1,0 +1,82 @@
+/* Design "magdeburg" – display (all lanes, live) */
+:root {
+    --lane-color: var(--mr-text);
+    --header-color: var(--mr-text);
+    --registration-time-color: var(--mr-muted);
+    --lane-time-width: 220px;
+}
+
+body {
+    background-color: var(--mr-bg);
+}
+
+/* header next to the clock: event as red bar with green slash, heat below */
+.header {
+    width: var(--lane-width);
+    padding: 0;
+    margin-bottom: 8px;
+    font-family: var(--mr-font);
+    letter-spacing: var(--mr-spacing);
+    text-transform: uppercase;
+    background-color: var(--mr-header);
+}
+
+.header .event-name {
+    padding: 4px 60px 4px 16px;
+    background: linear-gradient(105deg,
+        var(--mr-red) 0 calc(100% - 40px),
+        transparent 0 calc(100% - 32px),
+        var(--mr-green) 0 calc(100% - 22px),
+        transparent 0);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header .heat-name {
+    padding: 4px 16px;
+}
+
+.lane {
+    margin: 0;
+    border-bottom: 2px solid var(--mr-bg);
+}
+
+#startContainer .lane:nth-of-type(even) {
+    background-color: var(--mr-row-alt);
+}
+
+.lane .number {
+    width: calc(var(--lane-number-width) - 4px);
+}
+
+.lane .meter {
+    color: var(--mr-muted);
+    font-family: var(--mr-font);
+}
+
+.lane .time {
+    font-weight: bold;
+}
+
+.lane .time.registration {
+    color: var(--registration-time-color);
+    font-weight: normal;
+}
+
+/* clock in the top right corner */
+.clock {
+    background: linear-gradient(105deg,
+        var(--mr-red) 0 16px,
+        transparent 0 22px,
+        var(--mr-green) 0 30px,
+        transparent 0 36px,
+        var(--mr-header) 0);
+    padding-left: 52px;
+    border-radius: 0;
+}
+
+.min-sec,
+.mil {
+    font-family: var(--mr-font);
+    font-weight: bold;
+}

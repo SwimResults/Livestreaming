@@ -1,0 +1,111 @@
+/* Design "magdeburg" – summary (whole heat) */
+/* monospaced digits are wider: move width from team to time (total stays the same) */
+:root {
+    --lane-team-width: 370px;
+    --lane-time-width: 170px;
+}
+
+.summary {
+    background-color: var(--mr-bg);
+}
+
+.summary-header {
+    width: calc(100% - 48px);
+    padding: 14px 24px;
+    border-radius: 0;
+    background-color: var(--mr-header);
+    color: var(--mr-text);
+    font-family: var(--mr-font);
+    letter-spacing: var(--mr-spacing);
+    text-transform: uppercase;
+    border-bottom: 4px solid var(--mr-bg);
+}
+
+/* event number: red box with green slash */
+.event {
+    background: linear-gradient(105deg,
+        var(--mr-red) 0 calc(100% - 16px),
+        transparent 0 calc(100% - 11px),
+        var(--mr-green) 0 calc(100% - 4px),
+        transparent 0);
+    color: var(--mr-text);
+    border-radius: 0;
+    width: 76px;
+    padding-right: 10px;
+    box-sizing: border-box;
+    font-family: var(--mr-font);
+    font-weight: bold;
+    font-size: 32px;
+}
+
+/* event name as red bar like on the scoreboard */
+.summary-header .distance {
+    display: inline-block;
+    font-size: 34px;
+    font-weight: bold;
+    background: linear-gradient(105deg, var(--mr-red) calc(100% - 22px), transparent calc(100% - 22px));
+    padding: 0 40px 0 14px;
+}
+
+.heat {
+    padding-left: 14px;
+    font-size: 26px;
+}
+
+/* logo panel: green slash + red box */
+.logo-box {
+    border-left: none;
+    margin: -14px -24px -14px 0;
+    padding: 12px 24px 12px 44px;
+    background: linear-gradient(105deg,
+        transparent 0 14px,
+        var(--mr-green) 0 24px,
+        transparent 0 30px,
+        var(--mr-red) 0);
+}
+
+.logo {
+    margin-left: 0;
+}
+
+.logo-text {
+    font-family: var(--mr-font);
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* rows */
+.summary .lane {
+    margin: 0;
+    border-bottom: 2px solid var(--mr-bg);
+}
+
+.summary .lane:nth-of-type(even) {
+    background-color: var(--mr-row-alt);
+}
+
+.lane .number {
+    width: calc(var(--lane-number-width) - 4px);
+}
+
+/* footer: dark strip, red line left, green line right */
+.summary-footer {
+    background-color: var(--mr-bg);
+    color: var(--mr-text);
+    font-family: var(--mr-font);
+    letter-spacing: var(--mr-spacing);
+    text-transform: uppercase;
+    font-size: 22px;
+    border-radius: 0;
+    margin-top: 6px;
+}
+
+.summary-footer-left {
+    border-radius: 0;
+    border-bottom: 4px solid var(--mr-red);
+}
+
+.summary-footer-right {
+    border-radius: 0;
+    border-bottom: 4px solid var(--mr-green);
+}

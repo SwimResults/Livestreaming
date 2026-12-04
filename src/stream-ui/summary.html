@@ -11,6 +11,7 @@
     <script src="js/jquery-3.7.1.min.js"></script>
     <script src="js/api.js"></script>
     <script src="js/helper.js"></script>
+    <script>Helper.applyDesign("summary");</script>
     <script src="js/models.js"></script>
 
     <script>
@@ -107,6 +108,11 @@
         }
 
         function constructStart(start) {
+            const rank = parseInt(start.rank);
+            const lane = $('#lane' + start.sort_field);
+            lane.removeClass("rank-1 rank-2 rank-3");
+            if (rank <= 3) lane.addClass("rank-" + rank);
+
             $('#lane' + start.sort_field + '_number').html(start.rank);
             $('#lane' + start.sort_field + '_athlete').html(start.athlete_name);
             $('#lane' + start.sort_field + '_year').html(start.athlete_year);
@@ -115,6 +121,7 @@
         }
 
         function clearStart(lane) {
+            $('#lane' + lane).removeClass("rank-1 rank-2 rank-3");
             $('#lane' + lane + '_number').html("-");
             $('#lane' + lane + '_athlete').html("-");
             $('#lane' + lane + '_year').html("-");

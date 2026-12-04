@@ -1,0 +1,16 @@
+/* Design "magdeburg" – results (single lanes) */
+/* monospaced digits are wider: move width from team to time (total stays the same) */
+:root {
+    --lane-team-width: 370px;
+    --lane-time-width: 170px;
+}
+
+.lane {
+    margin: 4px 0;
+    border-bottom: 3px solid var(--mr-bg);
+}
+
+.lane .number {
+    /* same total width as the default: (46 - 4) + 10 + 26 = 46 + 2 * 16 */
+    width: calc(var(--lane-number-width) - 4px);
+}

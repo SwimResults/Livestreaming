@@ -1,4 +1,26 @@
 class Helper {
+    // available designs; "default" uses only the base stylesheets
+    static DESIGNS = ["default", "magdeburg"];
+
+    static getDesign() {
+        const design = new URLSearchParams(window.location.search).get('design');
+        return Helper.DESIGNS.includes(design) ? design : "default";
+    }
+
+    // loads the stylesheets of the design chosen via query param "design" (e.g. design=magdeburg)
+    // call it in <head> after the page's own stylesheets so the design overrides them
+    static applyDesign(page) {
+        const design = Helper.getDesign();
+        document.documentElement.classList.add("design-" + design);
+        if (design === "default") return;
+        for (const file of ["base", page]) {
+            const link = document.createElement("link");
+            link.rel = "stylesheet";
+            link.href = "css/designs/" + design + "/" + file + ".css";
+            document.head.appendChild(link);
+        }
+    }
+
     static durationToSwimTimeString(duration) {
         if (!duration) return "-";
         let d = new Date(Math.floor((duration / 1000) / 1000))
@@ -39,7 +61,8 @@ class Helper {
             clockOffset: Number(clockOffset),
             env: env,
             place: place,
-            year: year
+            year: year,
+            design: Helper.getDesign()
         };
     }
 }

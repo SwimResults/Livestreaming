@@ -27,6 +27,7 @@ $("document").ready(function() {
         let skip_config = $("#skipConfigInput").is(':checked') ? "1" : "";
         let background = $("#backgroundInput").is(':checked') ? "1" : "";
         let env = $("#envInput").is(':checked') ? "dev" : "";
+        let design = $("#designInput").val();
 
         let query = "?";
 
@@ -50,6 +51,10 @@ $("document").ready(function() {
         query += background;
         query += "&env=";
         query += env;
+        if (design) {
+            query += "&design=";
+            query += design;
+        }
 
         console.log(query)
 

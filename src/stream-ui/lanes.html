@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Lane Labels - SwimResults Stream View</title>
+
+    <meta charset="utf-8">
+
+    <link rel="stylesheet" href="css/lanes.css">
+
+    <script src="js/jquery-3.7.1.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/helper.js"></script>
+    <script>Helper.applyDesign("lanes");</script>
+    <script src="js/models.js"></script>
+    <script src="js/lane-geometry.js"></script>
+    <script src="js/lanes.js"></script>
+</head>
+
+<body id="body">
+
+<div id="stage"></div>
+
+<template id="labelTemplate">
+    <div class="lane-label">
+        <div class="lane-label-content">
+            <span class="lane-label-place"></span>
+            <span class="lane-label-marker empty"><img alt=""></span>
+            <span class="lane-label-name"></span>
+        </div>
+    </div>
+</template>
+
+<template id="calibrationTemplate">
+    <canvas id="grid"></canvas>
+    <div id="panel">
+        <header>
+            <span>Bahnbeschriftung einrichten</span>
+            <button type="button" id="collapseButton" title="Ein-/Ausblenden (Taste H)">–</button>
+        </header>
+
+        <p class="hint">
+            Gelbe Punkte auf die Ecken des Bereichs ziehen (oben/unten wie die Schrift gelesen wird),
+            blaues Quadrat verschiebt alles. Pfeiltasten verschieben den gewählten Punkt fein (Shift = grob).
+        </p>
+
+        <fieldset>
+            <legend>Hintergrund</legend>
+            <input type="file" id="backgroundInput" accept="image/*">
+            <div class="hint">Standbild der Kamera wählen, mit Strg/Cmd+V einfügen oder als Parameter calibrate_bg=&lt;Bild-URL&gt; angeben.
+                Das Fenster sollte das Seitenverhältnis der Szene haben (z.B. 16:9).</div>
+        </fieldset>
+
+        <fieldset>
+            <legend>Bahnen</legend>
+            <label>Erste Bahn <input type="number" id="firstLaneInput" min="0" max="10"></label>
+            <label>Anzahl Bahnen <input type="number" id="lanesInput" min="1" max="10"></label>
+            <label>Anordnung
+                <select data-cfg="laneAxis">
+                    <option value="rows">übereinander (Kamera seitlich)</option>
+                    <option value="cols">nebeneinander (Kamera Stirnseite)</option>
+                </select>
+            </label>
+            <label>Erste Bahn liegt
+                <select data-cfg="laneOrder">
+                    <option value="normal">oben / links</option>
+                    <option value="reverse">unten / rechts</option>
+                </select>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Beschriftung</legend>
+            <label>Anfang <input type="range" data-cfg="labelStart" min="0" max="100" step="0.5"><output></output></label>
+            <label>Ende <input type="range" data-cfg="labelEnd" min="0" max="100" step="0.5"><output></output></label>
+            <label>Höhe (Bahnbreite) <input type="range" data-cfg="labelHeight" min="20" max="100" step="1"><output></output></label>
+            <label>Logo
+                <select data-cfg="marker">
+                    <option value="logo">Vereinslogo, sonst Flagge</option>
+                    <option value="logo_only">nur Vereinslogo</option>
+                    <option value="flag">Landesflagge</option>
+                    <option value="none">nichts</option>
+                </select>
+            </label>
+        </fieldset>
+
+        <fieldset>
+            <legend>Kamera</legend>
+            <label>Fischauge <input type="range" data-cfg="fisheye" min="-0.5" max="0.5" step="0.005"><output></output></label>
+            <div class="hint">Negativ: Bahnleinen wölben sich nach außen (Weitwinkel).</div>
+            <label>Länge Bereich (m) <input type="number" data-cfg="areaLength" min="1" max="100" step="0.5"></label>
+            <label>Bahnbreite (m) <input type="number" data-cfg="laneWidth" min="1" max="5" step="0.1"></label>
+            <div class="hint">Nur für die Proportionen der Schrift.</div>
+        </fieldset>
+
+        <div class="row">
+            <label style="margin:0"><input type="checkbox" id="demoInput" checked> Beispielnamen</label>
+            <button type="button" id="animateButton">Animation testen</button>
+            <button type="button" id="resetButton">Zurücksetzen</button>
+        </div>
+
+        <fieldset>
+            <legend>Link für OBS</legend>
+            <textarea id="linkOutput" readonly></textarea>
+            <div class="row"><button type="button" id="copyButton">Link kopieren</button></div>
+            <div class="hint">Die Einstellungen werden zusätzlich in diesem Browser gespeichert
+                (auch in der OBS-Browserquelle über „Interagieren“).</div>
+        </fieldset>
+    </div>
+</template>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+/* Lane labels: names lying on the lanes in camera perspective (lanes.html) */
+@font-face {
+    font-family: "Georama Bold";
+    src: url("../font/Georama-Bold.ttf");
+}
+
+@font-face {
+    font-family: "Georama Medium";
+    src: url("../font/Georama-Medium.ttf");
+}
+
+:root {
+    --label-bg: rgba(10, 32, 56, 0.55);
+    --label-text: #ffffff;
+    --place-bg: rgba(23, 105, 169, 0.85);
+    --place-text: #ffffff;
+    --place-1: rgba(212, 160, 23, 0.92);
+    --place-2: rgba(184, 190, 198, 0.92);
+    --place-3: rgba(184, 115, 51, 0.92);
+    --label-font: "Georama Medium", sans-serif;
+    --label-font-bold: "Georama Bold", sans-serif;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+}
+
+#stage {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.lane-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+    backface-visibility: hidden;
+}
+
+.lane-label-content {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    background: var(--label-bg);
+    color: var(--label-text);
+    font-family: var(--label-font);
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transition: opacity 0.5s ease, clip-path 0.7s ease;
+}
+
+.lane-label.visible .lane-label-content {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+}
+
+.lane-label-place {
+    flex: 0 0 auto;
+    min-width: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--place-bg);
+    color: var(--place-text);
+    font-family: var(--label-font-bold);
+    font-size: 64px;
+}
+
+.lane-label.place-1 .lane-label-place { background: var(--place-1); color: #1d1600; }
+.lane-label.place-2 .lane-label-place { background: var(--place-2); color: #15191e; }
+.lane-label.place-3 .lane-label-place { background: var(--place-3); color: #1c0e00; }
+
+.lane-label-marker {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0 0 18px;
+}
+
+.lane-label-marker.empty {
+    display: none;
+}
+
+.lane-label-marker img {
+    display: block;
+    max-height: 70px;
+    max-width: 110px;
+}
+
+.lane-label-marker.logo img {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 4px;
+    border-radius: 8px;
+}
+
+.lane-label-marker.flag img {
+    height: 60px;
+    border-radius: 4px;
+}
+
+.lane-label-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 24px 0 20px;
+    font-size: 60px;
+    line-height: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- calibration (lanes.html?calibrate=1) ---------- */
+
+body.calibrate {
+    background-color: #2b3a44;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+}
+
+#grid {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.handle {
+    position: fixed;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    border-radius: 50%;
+    background: rgba(255, 214, 0, 0.35);
+    border: 2px solid #ffd600;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6);
+    cursor: grab;
+    touch-action: none;
+    z-index: 10;
+}
+
+.handle.selected {
+    background: rgba(255, 214, 0, 0.8);
+}
+
+.handle.move {
+    border-color: #00e0ff;
+    background: rgba(0, 224, 255, 0.35);
+    border-radius: 4px;
+}
+
+.handle span {
+    position: absolute;
+    left: 30px;
+    top: 2px;
+    color: #ffd600;
+    font: bold 12px sans-serif;
+    white-space: nowrap;
+    text-shadow: 0 0 3px #000;
+    pointer-events: none;
+}
+
+#panel {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    width: 330px;
+    max-height: calc(100vh - 24px);
+    overflow: auto;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.96);
+    color: #1b1b1b;
+    font: 13px/1.4 system-ui, sans-serif;
+    border-radius: 8px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    padding: 12px 14px;
+}
+
+#panel.collapsed > :not(header) {
+    display: none;
+}
+
+#panel header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+#panel fieldset {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    margin: 8px 0;
+    padding: 6px 10px 8px;
+}
+
+#panel legend {
+    font-weight: 600;
+    padding: 0 4px;
+}
+
+#panel label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0;
+}
+
+#panel label output {
+    min-width: 42px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+#panel input[type=range] {
+    flex: 1;
+}
+
+#panel input[type=number] {
+    width: 64px;
+}
+
+#panel select {
+    max-width: 190px;
+}
+
+#panel .row {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin: 6px 0;
+}
+
+#panel button {
+    cursor: pointer;
+}
+
+#panel textarea {
+    width: 100%;
+    box-sizing: border-box;
+    height: 84px;
+    font: 11px monospace;
+    resize: vertical;
+}
+
+#panel .hint {
+    color: #666;
+    font-size: 12px;
+}

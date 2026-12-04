@@ -1,0 +1,53 @@
+/* Design "magdeburg" – lane labels */
+:root {
+    --label-bg: rgba(20, 20, 20, 0.6);
+    --place-bg: rgba(211, 18, 47, 0.9);
+    --label-font: var(--mr-font);
+    --label-font-bold: var(--mr-font);
+}
+
+body {
+    font-family: var(--mr-font);
+}
+
+/* place box with the green slash of the scoreboard */
+.lane-label-place {
+    min-width: 96px;
+    padding-right: 40px;
+    font-weight: bold;
+    letter-spacing: var(--mr-spacing);
+    background: linear-gradient(105deg,
+        var(--place-color, var(--place-bg)) 0 calc(100% - 46px),
+        transparent 0 calc(100% - 36px),
+        rgba(31, 158, 72, 0.95) 0 calc(100% - 22px),
+        transparent 0);
+}
+
+.lane-label.place-1 .lane-label-place,
+.lane-label.place-2 .lane-label-place,
+.lane-label.place-3 .lane-label-place {
+    background: linear-gradient(105deg,
+        var(--place-color) 0 calc(100% - 46px),
+        transparent 0 calc(100% - 36px),
+        rgba(31, 158, 72, 0.95) 0 calc(100% - 22px),
+        transparent 0);
+}
+
+.lane-label.place-1 { --place-color: var(--place-1); }
+.lane-label.place-2 { --place-color: var(--place-2); }
+.lane-label.place-3 { --place-color: var(--place-3); }
+
+.lane-label-name {
+    font-weight: bold;
+    letter-spacing: var(--mr-lane-spacing);
+}
+
+.lane-label-marker.logo img,
+.lane-label-marker.flag img {
+    border-radius: 0;
+}
+
+/* thin red line along the bottom edge like the scoreboard footer */
+.lane-label-content {
+    border-bottom: 5px solid rgba(211, 18, 47, 0.9);
+}

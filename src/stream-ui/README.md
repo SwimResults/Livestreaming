@@ -21,6 +21,39 @@ after a heat finished the summary of all athletes is shown with their result tim
 
 displays the current elapsed time of the running heat, format `00:00,0` or `00:00,00`
 
+## Lane labels
+
+> `lanes.html`
+
+TV-style labels lying on the lanes in camera perspective: when a swimmer touches after the final lap
+(`livetiming_result`), their lane shows place (gold/silver/bronze/neutral), club logo or country flag and name.
+All labels hide when the heat is finished (`finished_at`, same moment the summary appears).
+
+Set up with `lanes.html?calibrate=1&meeting=…&first_lane=…&lanes=…` in a browser window with the scene's aspect
+ratio (or in the OBS browser source via "Interact"):
+
+- background: a still of the camera (file, paste with Ctrl/Cmd+V, or `calibrate_bg=<image url>`)
+- drag the four yellow corners onto the area (top/bottom as the text should read), the blue square moves all of them;
+  arrow keys nudge the selected corner
+- `fisheye` bends the lanes for wide-angle lenses (negative = barrel); the grid shows the curved lane lines
+- label start/end along the lane, label height (share of the lane width), logo mode, lane orientation and order
+- copy the generated link into OBS; settings are also kept in the browser's local storage
+
+| param | default | meaning |
+|---|---|---|
+| `corners` | `12,45,62,45,76,92,2,92` | top-left, top-right, bottom-right, bottom-left in % of the canvas |
+| `fisheye` | `0` | radial lens distortion k (-0.5 … 0.5) |
+| `label_start` / `label_end` | `8` / `58` | label position along the lane in % of the area |
+| `label_height` | `70` | label height in % of the lane width |
+| `area_length` / `lane_width` | `25` / `2.5` | real size of the area (m), only for the text proportions |
+| `lane_axis` | `rows` | `rows`: lanes stacked (side camera), `cols`: side by side (camera at the end) |
+| `lane_order` | `normal` | `normal`: first lane top/left, `reverse`: bottom/right |
+| `marker` | `logo` | `logo` (flag as fallback), `logo_only`, `flag`, `none` |
+| `demo` | | `1` loops a demo animation without live data |
+
+Team data (logo, IOC country code) comes from the athlete service (`team/meet/:meeting`, `team/:id`);
+flags are loaded from flagcdn.com.
+
 ## Designs
 
 All views accept the query param `design` (also selectable in `index.html`):

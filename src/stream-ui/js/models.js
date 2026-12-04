@@ -5,6 +5,7 @@ class Start {
     athlete_name;
     athlete_year;
     athlete_team_name;
+    athlete_team;
 
     results;
     heat;
@@ -21,6 +22,7 @@ class Start {
         this.athlete_name = data.athlete_name;
         this.athlete_year = data.athlete_year;
         this.athlete_team_name = data.athlete_team_name;
+        this.athlete_team = data.athlete_team;
 
         this.heat = new Heat(data.heat);
 

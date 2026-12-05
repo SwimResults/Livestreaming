@@ -14,6 +14,11 @@ const DEMO_NAMES = [
 const urlParams = new URLSearchParams(window.location.search);
 const settings = Helper.getSettings();
 const CALIBRATE = urlParams.get("calibrate") === "1";
+// test in OBS without live data: loop = animation in a loop, static = all labels shown; grid=1 adds the lane grid
+const TEST_MODES = ["loop", "static"];
+const TEST = TEST_MODES.includes(urlParams.get("test")) ? urlParams.get("test")
+    : urlParams.get("demo") === "1" ? "loop" : null;
+const GRID = urlParams.get("grid") === "1";
 const MEETING = settings.meeting;
 
 let firstLane = settings.firstLane;
@@ -227,9 +232,11 @@ function animateDemo(onDone) {
     demoTimers.push(setTimeout(() => onDone && onDone(), end + 1200));
 }
 
-function outputLink() {
+function outputLink(test = null, grid = false) {
     const params = new URLSearchParams(window.location.search);
-    params.delete("calibrate");
+    ["calibrate", "calibrate_bg", "demo", "test", "grid"].forEach(p => params.delete(p));
+    if (test) params.set("test", test);
+    if (test && grid) params.set("grid", "1");
     params.set("first_lane", String(firstLane));
     params.set("lanes", String(numOfLanes));
     LaneConfig.writeParams(params, cfg);
@@ -245,6 +252,9 @@ function setupCalibration() {
     const canvas = document.getElementById("grid");
     const linkOutput = document.getElementById("linkOutput");
     const demoInput = document.getElementById("demoInput");
+    const linkModeInput = document.getElementById("linkModeInput");
+    const linkGridInput = document.getElementById("linkGridInput");
+    const currentLink = () => outputLink(linkModeInput.value || null, linkGridInput.checked);
 
     const handles = [
         {name: "oben links", i: 0}, {name: "oben rechts", i: 1},
@@ -282,7 +292,7 @@ function setupCalibration() {
             const out = input.parentElement.querySelector("output");
             if (out) out.textContent = LaneConfig.format(input.dataset.cfg, cfg[input.dataset.cfg]);
         });
-        linkOutput.value = outputLink();
+        linkOutput.value = currentLink();
         if (save) {
             LaneConfig.save(cfg);
             const params = new URLSearchParams(window.location.search);
@@ -415,9 +425,33 @@ function setupCalibration() {
 
     window.addEventListener("resize", () => refresh(false));
 
+    const linkChange = () => {
+        linkGridInput.disabled = !linkModeInput.value;
+        linkOutput.value = currentLink();
+    };
+    linkModeInput.addEventListener("change", linkChange);
+    linkGridInput.addEventListener("change", linkChange);
+
     if (demoInput.checked) showDemo();
     refresh(false);
-    linkOutput.value = outputLink();
+    linkChange();
+}
+
+function setupTest() {
+    if (GRID) {
+        const canvas = document.createElement("canvas");
+        canvas.id = "grid";
+        document.body.appendChild(canvas);
+        const draw = () => drawGrid(canvas, layout());
+        window.addEventListener("resize", draw);
+        draw();
+    }
+    if (TEST === "static") {
+        showDemo();
+    } else {
+        const loop = () => animateDemo(() => setTimeout(loop, 1500));
+        loop();
+    }
 }
 
 function drawGrid(canvas, mapper) {
@@ -482,9 +516,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (CALIBRATE) {
         setupCalibration();
-    } else if (urlParams.get("demo") === "1") {
-        const loop = () => animateDemo(() => setTimeout(loop, 1500));
-        loop();
+    } else if (TEST) {
+        setupTest();
     } else {
         startLive();
     }

@@ -38,6 +38,8 @@ ratio (or in the OBS browser source via "Interact"):
 - `fisheye` bends the lanes for wide-angle lenses (negative = barrel); the grid shows the curved lane lines
 - label start/end along the lane, label height (share of the lane width), logo mode, lane orientation and order
 - copy the generated link into OBS; settings are also kept in the browser's local storage
+- to check the placement in OBS over the real camera without live data, pick a test mode for the link
+  ("Animation in Schleife" or "Namen dauerhaft", optionally with the lane grid), then switch to the live link
 
 | param | default | meaning |
 |---|---|---|
@@ -49,7 +51,8 @@ ratio (or in the OBS browser source via "Interact"):
 | `lane_axis` | `rows` | `rows`: lanes stacked (side camera), `cols`: side by side (camera at the end) |
 | `lane_order` | `normal` | `normal`: first lane top/left, `reverse`: bottom/right |
 | `marker` | `logo` | `logo` (flag as fallback), `logo_only`, `flag`, `none` |
-| `demo` | | `1` loops a demo animation without live data |
+| `test` | | test in OBS without live data: `loop` plays the animation in a loop, `static` shows all labels (`demo=1` = `loop`) |
+| `grid` | | `1` with `test` also draws the lane grid and label areas |
 
 Team data (logo, IOC country code) comes from the athlete service (`team/meet/:meeting`, `team/:id`);
 flags are loaded from flagcdn.com.

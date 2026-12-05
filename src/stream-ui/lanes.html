@@ -100,8 +100,18 @@
 
         <fieldset>
             <legend>Link für OBS</legend>
+            <label>Modus
+                <select id="linkModeInput">
+                    <option value="">Live (Wettkampf)</option>
+                    <option value="loop">Test: Animation in Schleife</option>
+                    <option value="static">Test: Namen dauerhaft</option>
+                </select>
+            </label>
+            <label style="justify-content:flex-start"><input type="checkbox" id="linkGridInput" disabled> Bahnraster im Test einblenden</label>
             <textarea id="linkOutput" readonly></textarea>
             <div class="row"><button type="button" id="copyButton">Link kopieren</button></div>
+            <div class="hint">Mit einem Test-Link lässt sich die Lage direkt in OBS über dem echten Kamerabild prüfen,
+                ohne Live-Daten. Für den Wettkampf danach den Live-Link verwenden.</div>
             <div class="hint">Die Einstellungen werden zusätzlich in diesem Browser gespeichert
                 (auch in der OBS-Browserquelle über „Interagieren“).</div>
         </fieldset>

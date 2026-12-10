@@ -2,6 +2,7 @@ const resultsLink = "https://swimresults.github.io/Livestreaming/src/stream-ui/r
 const summaryLink = "https://swimresults.github.io/Livestreaming/src/stream-ui/summary.html";
 const clockLink = "https://swimresults.github.io/Livestreaming/src/stream-ui/clock.html";
 const displayLink = "https://swimresults.github.io/Livestreaming/src/stream-ui/display.html";
+const lanesLink = "https://swimresults.github.io/Livestreaming/src/stream-ui/lanes.html";
 
 let count = 0;
 
@@ -62,6 +63,7 @@ $("document").ready(function() {
         $("#summaryLink").html(summaryLink + query);
         $("#clockLink").html(clockLink + query);
         $("#displayLink").html(displayLink + query);
+        $("#lanesCalibrateLink").html(lanesLink + query + "&calibrate=1");
 
         $(".generation-number").html(count)
 

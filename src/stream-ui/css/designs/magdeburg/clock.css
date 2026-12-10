@@ -1,11 +1,16 @@
 /* Design "magdeburg" – clock */
+:root {
+    /* slightly see-through panel, like the summary rows */
+    --mr-clock-bg: rgba(20, 20, 20, 0.88);
+}
+
 .clock {
     display: inline-block;
     background: linear-gradient(105deg,
         var(--mr-red) 0 16px,
-        var(--mr-bg) 0 22px,
+        transparent 0 22px,
         var(--mr-green) 0 30px,
-        var(--mr-bg) 0);
+        var(--mr-clock-bg) 0);
     color: var(--mr-text);
     border-radius: 0;
     padding: 8px 24px 8px 52px;

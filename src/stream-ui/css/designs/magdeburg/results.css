@@ -4,11 +4,16 @@
     --lane-team-width: 370px;
     --lane-time-width: 170px;
     --mr-slash-shift: 10px;
+
+    /* slightly see-through rows, like the summary */
+    --mr-row: rgba(28, 28, 28, 0.88);
+    --mr-name-bg: rgba(48, 48, 48, 0.75);
 }
 
+/* gap instead of a dark border, so the background shows through between rows */
 .lane {
-    margin: 4px 0;
-    border-bottom: 3px solid var(--mr-bg);
+    margin-top: 4px;
+    margin-bottom: 7px;
 }
 
 .lane .number {

@@ -1,0 +1,20 @@
+/* Design "modern" – clock */
+.clock {
+    display: inline-block;
+    background-color: rgba(0, 79, 128, 0.92);
+    color: var(--md-on-primary);
+    border-radius: 12px;
+    padding: 8px 24px 8px 20px;
+    border-left: 6px solid var(--md-accent);
+    box-shadow: 0 4px 14px rgba(0, 30, 50, 0.3);
+    font-variant-numeric: tabular-nums;
+}
+
+.min-sec {
+    font-family: "Georama Bold", sans-serif;
+}
+
+.mil {
+    font-family: "Georama Regular", sans-serif;
+    color: rgba(255, 255, 255, 0.7);
+}

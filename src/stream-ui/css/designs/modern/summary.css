@@ -1,0 +1,73 @@
+/* Design "modern" – summary (whole heat) */
+.summary {
+    filter: drop-shadow(0 6px 18px rgba(0, 30, 50, 0.25));
+}
+
+.summary-header {
+    background: linear-gradient(120deg, var(--md-primary) 0%, var(--md-primary-dark) 100%);
+    color: var(--md-on-primary);
+    border-radius: 16px 16px 0 0;
+    border-bottom: 4px solid var(--md-accent);
+    font-family: var(--md-font);
+}
+
+.summary-header .distance {
+    font-family: var(--md-font-bold);
+}
+
+.heat {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 26px;
+}
+
+.event {
+    background-color: var(--md-on-primary);
+    color: var(--md-primary);
+    border-radius: 14px;
+    font-size: 32px;
+}
+
+.logo-box {
+    border-left: 2px solid rgba(255, 255, 255, 0.35);
+}
+
+.logo-text {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+/* rows: one continuous list, the card look comes from header and footer */
+.summary .lane {
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+    border-bottom: 1px solid rgba(0, 79, 128, 0.12);
+}
+
+.summary .lane:nth-of-type(even) {
+    background-color: var(--md-row-alt);
+}
+
+.summary .lane .number {
+    box-shadow: none;
+}
+
+.summary .lane .time {
+    background-color: transparent;
+    color: var(--md-primary);
+}
+
+.summary-footer {
+    background-color: var(--md-primary-dark);
+    color: rgba(255, 255, 255, 0.85);
+    font-family: var(--md-font);
+    font-size: 22px;
+    padding: 12px 26px;
+}
+
+.summary-footer-left {
+    border-bottom-left-radius: 16px;
+}
+
+.summary-footer-right {
+    border-bottom-right-radius: 16px;
+}

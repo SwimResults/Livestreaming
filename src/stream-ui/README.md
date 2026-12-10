@@ -65,7 +65,8 @@ All views accept the query param `design` (also selectable in `index.html`):
 |----------------|--------------------------------------------------------------------|
 | *(empty)*      | default SwimResults design                                         |
 | `magdeburg`    | dark scoreboard look (red/green, monospaced) based on `images/template_magdeburg.png` |
+| `modern`       | clean, flat look in deep blue `#004f80`: rounded, slightly see-through white rows |
 
 A design is a folder `css/designs/<name>/` with a `base.css` and one stylesheet per view (`results.css`, `summary.css`,
-`clock.css`, `display.css`), loaded on top of the default stylesheets by `Helper.applyDesign()`.
+`clock.css`, `display.css`, `lanes.css`), loaded on top of the default stylesheets by `Helper.applyDesign()`.
 To add a design, create the folder and add its name to `Helper.DESIGNS` and to the dropdown in `index.html`.

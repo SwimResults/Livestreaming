@@ -1,6 +1,6 @@
 class Helper {
     // available designs; "default" uses only the base stylesheets
-    static DESIGNS = ["default", "magdeburg"];
+    static DESIGNS = ["default", "magdeburg", "modern"];
 
     static getDesign() {
         const design = new URLSearchParams(window.location.search).get('design');

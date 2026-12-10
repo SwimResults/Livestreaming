@@ -1,0 +1,85 @@
+/* Design "modern" – display (all lanes, live, full screen) */
+:root {
+    --lane-color: var(--md-on-primary);
+    --header-color: var(--md-on-primary);
+    --registration-time-color: rgba(255, 255, 255, 0.45);
+    /* rows are rounded and clip their content: the name takes exactly the space that is left
+       (the default width ignores the meter column and the cell padding of 6 x 2 x 12px) */
+    --lane-athlete-width: calc(100% - var(--lane-number-width) - var(--lane-year-width) - var(--lane-team-width)
+        - var(--lane-meter-width) - var(--lane-time-width) - 144px);
+}
+
+body {
+    background: linear-gradient(160deg, #002338 0%, #001522 100%);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.header {
+    width: var(--lane-width);
+    padding: 0;
+    margin-bottom: 10px;
+    font-family: var(--md-font);
+}
+
+.header .event-name {
+    font-family: var(--md-font-bold);
+    display: inline-block;
+    padding: 2px 20px;
+    border-radius: 10px;
+    background-color: var(--md-primary);
+    border-left: 6px solid var(--md-accent);
+}
+
+.header .heat-name {
+    padding: 2px 4px;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: normal;
+}
+
+.lane {
+    margin-top: 0;
+    margin-bottom: 6px;
+}
+
+/* dark see-through rows on the dark screen, white text */
+.lane {
+    background-color: rgba(255, 255, 255, 0.07);
+    box-shadow: none;
+}
+
+#startContainer .lane:nth-of-type(even) {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lane .athlete {
+    color: var(--md-on-primary);
+}
+
+.lane .year,
+.lane .team,
+.lane .meter {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.lane .time {
+    background-color: transparent;
+    color: var(--md-on-primary);
+}
+
+.lane .time.registration {
+    color: rgba(255, 255, 255, 0.45);
+}
+
+/* clock in the top right corner */
+.clock {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    border-radius: 12px;
+    border-left: 6px solid var(--md-accent);
+    font-variant-numeric: tabular-nums;
+}
+
+.mil {
+    color: rgba(255, 255, 255, 0.7);
+}

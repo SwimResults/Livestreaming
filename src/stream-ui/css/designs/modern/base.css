@@ -1,0 +1,74 @@
+/*
+ * Design "modern" – shared parts.
+ * Clean, flat look in deep blue (#004f80): rounded, slightly see-through white rows,
+ * blue accents for lane number and time, tabular digits.
+ * Loaded via ?design=modern (see Helper.applyDesign), on top of the default stylesheets.
+ */
+:root {
+    --md-primary: #004f80;
+    --md-primary-dark: #003858;
+    --md-primary-light: #3d8fc4;
+    --md-accent: #5cc6ff;
+    --md-row: rgba(255, 255, 255, 0.9);
+    --md-row-alt: rgba(238, 245, 250, 0.9);
+    --md-text: #0d2436;
+    --md-muted: #5f7686;
+    --md-on-primary: #ffffff;
+    --md-gold: #e0b43a;
+    --md-silver: #b4bfc8;
+    --md-bronze: #c58a52;
+    --md-radius: 10px;
+    --md-shadow: 0 4px 14px rgba(0, 30, 50, 0.22);
+    --md-font: "Georama Medium", sans-serif;
+    --md-font-bold: "Georama Bold", sans-serif;
+
+    --contrast-color: var(--md-primary);
+}
+
+body {
+    font-family: var(--md-font);
+}
+
+/* lane row: white card, blue number badge on the left, blue time on the right */
+.lane {
+    background-color: var(--md-row);
+    color: var(--md-text);
+    border-radius: var(--md-radius);
+    overflow: hidden;
+    box-shadow: var(--md-shadow);
+}
+
+.lane span {
+    font-variant-numeric: tabular-nums;
+}
+
+.lane .number {
+    background-color: var(--number-color, var(--md-primary));
+    color: var(--number-text, var(--md-on-primary));
+    font-family: var(--md-font-bold);
+    /* thin light stripe between badge and name */
+    box-shadow: inset -4px 0 0 var(--md-accent);
+}
+
+.lane .athlete {
+    background: transparent;
+    color: var(--md-text);
+    font-family: var(--md-font-bold);
+}
+
+.lane .year,
+.lane .team {
+    background: transparent;
+    color: var(--md-muted);
+    font-family: var(--md-font);
+}
+
+.lane .time {
+    background-color: var(--md-primary);
+    color: var(--md-on-primary);
+    font-family: var(--md-font-bold);
+}
+
+.lane.rank-1 { --number-color: var(--md-gold); --number-text: var(--md-text); }
+.lane.rank-2 { --number-color: var(--md-silver); --number-text: var(--md-text); }
+.lane.rank-3 { --number-color: var(--md-bronze); --number-text: var(--md-text); }

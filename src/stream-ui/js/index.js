@@ -28,6 +28,7 @@ $("document").ready(function() {
         let skip_config = $("#skipConfigInput").is(':checked') ? "1" : "";
         let background = $("#backgroundInput").is(':checked') ? "1" : "";
         let env = $("#envInput").is(':checked') ? "dev" : "";
+        let hideFinal = $("#hideFinalInput").is(':checked') ? "1" : "";
         let design = $("#designInput").val();
 
         let query = "?";
@@ -52,6 +53,9 @@ $("document").ready(function() {
         query += background;
         query += "&env=";
         query += env;
+        if (hideFinal) {
+            query += "&hide_final=1";
+        }
         if (design) {
             query += "&design=";
             query += design;

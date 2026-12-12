@@ -20,3 +20,9 @@
     /* same total width as the default: (46 - 4) + 10 + 26 = 46 + 2 * 16 */
     width: calc(var(--lane-number-width) - 4px);
 }
+
+.lane .distance {
+    background: transparent;
+    color: var(--mr-muted);
+    font-family: var(--mr-font);
+}

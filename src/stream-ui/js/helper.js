@@ -42,6 +42,8 @@ class Helper {
         let env = urlParams.get('env');
         let place = urlParams.get('place')
         let year = urlParams.get('year');
+        // results view: leave out the final time, because the lane labels (lanes.html) show it
+        const hideFinal = urlParams.get('hide_final') === "1";
 
         if (!refreshTime) refreshTime = 1000;
         if (!meeting) meeting = "IESC22";
@@ -62,6 +64,7 @@ class Helper {
             env: env,
             place: place,
             year: year,
+            hideFinal: hideFinal,
             design: Helper.getDesign()
         };
     }

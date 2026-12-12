@@ -22,6 +22,8 @@
         const skipConfig = settings.skipConfig;
         const firstLane = settings.firstLane;
         const numOfLanes = settings.numOfLanes;
+        const hideFinal = settings.hideFinal;
+        const hideTimers = new Map();
 
 
         const MEETING = settings.meeting;
@@ -83,13 +85,32 @@
             $('#lane' + start.lane + '_athlete').html(start.athlete_name);
             $('#lane' + start.lane + '_year').html(start.athlete_year);
             $('#lane' + start.lane + '_team').html(start.athlete_team_name);
-            $('#lane' + start.lane + '_time').html(Helper.durationToSwimTimeString(start.getMostRecentResult().time));
+            const result = start.getMostRecentResult();
+            if (!result) return;
+
+            // the final time is shown by the lane labels (lanes.html), so leave it out here if configured
+            if (hideFinal && result.result_type === "livetiming_result") {
+                clearTimeout(hideTimers.get(start.lane));
+                hideLane(start.lane);
+                return;
+            }
+
+            $('#lane' + start.lane + '_distance').html(distanceString(result));
+            $('#lane' + start.lane + '_time').html(Helper.durationToSwimTimeString(result.time));
 
             showLane(start.lane);
 
-            setTimeout(() => {
+            // a newer result restarts the timer, so it is not hidden by the timer of the previous one
+            clearTimeout(hideTimers.get(start.lane));
+            hideTimers.set(start.lane, setTimeout(() => {
                 hideLane(start.lane);
-            }, 10000)
+            }, 10000));
+        }
+
+        function distanceString(result) {
+            if (result.result_type === "registration") return "MZ";
+            if (result.lap_meters) return result.lap_meters + "m";
+            return "";
         }
 
 
@@ -149,6 +170,7 @@
             <span class="athlete" id="lane0_athlete">Markus Meyer</span>
             <span class="year" id="lane0_year">2004</span>
             <span class="team" id="lane0_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane0_distance">50m</span>
             <span class="time" id="lane0_time">03:39,49</span>
         </div>
 
@@ -157,6 +179,7 @@
             <span class="athlete" id="lane1_athlete">Markus Meyer</span>
             <span class="year" id="lane1_year">2004</span>
             <span class="team" id="lane1_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane1_distance">50m</span>
             <span class="time" id="lane1_time">03:39,49</span>
         </div>
 
@@ -165,6 +188,7 @@
             <span class="athlete" id="lane2_athlete">Markus Meyer</span>
             <span class="year" id="lane2_year">2004</span>
             <span class="team" id="lane2_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane2_distance">50m</span>
             <span class="time" id="lane2_time">03:39,49</span>
         </div>
 
@@ -173,6 +197,7 @@
             <span class="athlete" id="lane3_athlete">Markus Meyer</span>
             <span class="year" id="lane3_year">2004</span>
             <span class="team" id="lane3_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane3_distance">50m</span>
             <span class="time" id="lane3_time">03:39,49</span>
         </div>
 
@@ -181,6 +206,7 @@
             <span class="athlete" id="lane4_athlete">Markus Meyer</span>
             <span class="year" id="lane4_year">2004</span>
             <span class="team" id="lane4_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane4_distance">50m</span>
             <span class="time" id="lane4_time">03:39,49</span>
         </div>
 
@@ -189,6 +215,7 @@
             <span class="athlete" id="lane5_athlete">Markus Meyer</span>
             <span class="year" id="lane5_year">2004</span>
             <span class="team" id="lane5_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane5_distance">50m</span>
             <span class="time" id="lane5_time">03:39,49</span>
         </div>
 
@@ -197,6 +224,7 @@
             <span class="athlete" id="lane6_athlete">Markus Meyer</span>
             <span class="year" id="lane6_year">2004</span>
             <span class="team" id="lane6_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane6_distance">50m</span>
             <span class="time" id="lane6_time">03:39,49</span>
         </div>
 
@@ -205,6 +233,7 @@
             <span class="athlete" id="lane7_athlete">Markus Meyer</span>
             <span class="year" id="lane7_year">2004</span>
             <span class="team" id="lane7_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane7_distance">50m</span>
             <span class="time" id="lane7_time">03:39,49</span>
         </div>
 
@@ -213,6 +242,7 @@
             <span class="athlete" id="lane8_athlete">Markus Meyer</span>
             <span class="year" id="lane8_year">2004</span>
             <span class="team" id="lane8_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane8_distance">50m</span>
             <span class="time" id="lane8_time">03:39,49</span>
         </div>
 
@@ -221,6 +251,7 @@
             <span class="athlete" id="lane9_athlete">Markus Meyer</span>
             <span class="year" id="lane9_year">2004</span>
             <span class="team" id="lane9_team">SV 1650 Breitbergen</span>
+            <span class="distance" id="lane9_distance">50m</span>
             <span class="time" id="lane9_time">03:39,49</span>
         </div>
 

@@ -8,6 +8,11 @@ The content are equal to the [stream ui of MyIESC](https://github.com/konrad2002
 > MyIESC: [Stream UI](https://github.com/konrad2002/myiesc/blob/master/live/stream/ui/times/index.php)
 
 when an athlete is set, a lap time is measured for him or he finishes the race this view shows the athlete and the most recent result/lap time
+together with its distance (`lap_meters`, e.g. `50m`; `MZ` for the entry time)
+
+| param | default | meaning |
+|---|---|---|
+| `hide_final` | | `1`: the time after the final lap (`livetiming_result`) is not shown, only lap times; use it together with the lane labels (`lanes.html`), which show the finish |
 
 ## Summary
 

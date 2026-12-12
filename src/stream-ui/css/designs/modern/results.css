@@ -3,3 +3,9 @@
     margin-top: 8px;
     margin-bottom: 8px;
 }
+
+.lane .distance {
+    background-color: var(--md-primary);
+    color: rgba(255, 255, 255, 0.75);
+    font-family: var(--md-font);
+}

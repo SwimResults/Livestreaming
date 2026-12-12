@@ -1,3 +1,17 @@
+:root {
+    --lane-distance-width: 90px;
+    /* one more column than the other views: the lap distance in front of the time */
+    --lane-width: calc(
+            var(--lane-number-width) +
+            var(--lane-athlete-width) +
+            var(--lane-year-width) +
+            var(--lane-team-width) +
+            var(--lane-distance-width) +
+            var(--lane-time-width) +
+            12 * 16px
+    );
+}
+
 .lane {
     transition: 0.4s;
     margin-left: calc(var(--lane-width) * -1);
@@ -12,4 +26,13 @@
 .laneHiding {
     margin-left: calc(var(--lane-width) * -1);
     display: block;
+}
+
+/* lap distance (e.g. 50m), same block as the time but lighter */
+.lane .distance {
+    width: var(--lane-distance-width);
+    text-align: right;
+    background-color: var(--contrast-color);
+    color: #c8e2ff;
+    font-family: "Georama Light", sans-serif;
 }

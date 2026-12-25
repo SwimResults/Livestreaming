@@ -39,7 +39,7 @@
         function setup() {
 
             if (settings.background) $('#body').addClass('background');
-            if (settings.place || settings.year) $('#place_year').html(settings.place + " " + settings.year);
+            if (settings.place || settings.year) $('#place_year').text([settings.place, settings.year].filter(Boolean).join(" "));
 
             show();
             let setupTime = skipConfig ? 3000 : 30000;
@@ -55,7 +55,7 @@
 
         function receiveStarts(data) {
             console.log(data);
-            if (data.length > 0) {
+            if (data && data.length > 0) {
 
                 // if it is a new heat, clear all starts;
                 const newHeat = new Heat(data[0].heat);
@@ -113,20 +113,20 @@
             lane.removeClass("rank-1 rank-2 rank-3");
             if (rank <= 3) lane.addClass("rank-" + rank);
 
-            $('#lane' + start.sort_field + '_number').html(start.rank);
-            $('#lane' + start.sort_field + '_athlete').html(start.athlete_name);
-            $('#lane' + start.sort_field + '_year').html(start.athlete_year);
-            $('#lane' + start.sort_field + '_team').html(start.athlete_team_name);
-            $('#lane' + start.sort_field + '_time').html(Helper.durationToSwimTimeString(start.getFinalResult()?.time));
+            $('#lane' + start.sort_field + '_number').text(start.rank);
+            $('#lane' + start.sort_field + '_athlete').text(start.athlete_name ?? "");
+            $('#lane' + start.sort_field + '_year').text(start.athlete_year ?? "");
+            $('#lane' + start.sort_field + '_team').text(start.athlete_team_name ?? "");
+            $('#lane' + start.sort_field + '_time').text(Helper.durationToSwimTimeString(start.getFinalResult()?.time));
         }
 
         function clearStart(lane) {
             $('#lane' + lane).removeClass("rank-1 rank-2 rank-3");
-            $('#lane' + lane + '_number').html("-");
-            $('#lane' + lane + '_athlete').html("-");
-            $('#lane' + lane + '_year').html("-");
-            $('#lane' + lane + '_team').html("-");
-            $('#lane' + lane + '_time').html("-");
+            $('#lane' + lane + '_number').text("-");
+            $('#lane' + lane + '_athlete').text("-");
+            $('#lane' + lane + '_year').text("-");
+            $('#lane' + lane + '_team').text("-");
+            $('#lane' + lane + '_time').text("-");
         }
 
         function clearAllStarts() {
@@ -163,7 +163,7 @@
                 str += heat.max;
             }
 
-            $('#heat').html(str);
+            $('#heat').text(str);
         }
 
         function constructEvent() {
@@ -180,8 +180,8 @@
             str += " ";
             str += event.getGender();
 
-            $('#distance').html(str);
-            $('#event').html(event.number);
+            $('#distance').text(str);
+            $('#event').text(event.number);
         }
 
 

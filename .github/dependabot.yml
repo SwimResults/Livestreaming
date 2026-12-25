@@ -1,0 +1,10 @@
+# Grouped updates once a month. New major versions of libraries are done by hand (migration guides).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]

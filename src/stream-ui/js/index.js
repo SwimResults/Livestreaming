@@ -63,13 +63,13 @@ $("document").ready(function() {
 
         console.log(query)
 
-        $("#resultsLink").html(resultsLink + query);
-        $("#summaryLink").html(summaryLink + query);
-        $("#clockLink").html(clockLink + query);
-        $("#displayLink").html(displayLink + query);
-        $("#lanesCalibrateLink").html(lanesLink + query + "&calibrate=1");
+        $("#resultsLink").text(resultsLink + query);
+        $("#summaryLink").text(summaryLink + query);
+        $("#clockLink").text(clockLink + query);
+        $("#displayLink").text(displayLink + query);
+        $("#lanesCalibrateLink").text(lanesLink + query + "&calibrate=1");
 
-        $(".generation-number").html(count)
+        $(".generation-number").text(count)
 
 
         $("#loading").hide();

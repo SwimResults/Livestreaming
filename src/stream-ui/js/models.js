@@ -24,10 +24,11 @@ class Start {
         this.athlete_team_name = data.athlete_team_name;
         this.athlete_team = data.athlete_team;
 
-        this.heat = new Heat(data.heat);
+        this.heat = new Heat(data.heat || {});
 
         this.results = [];
-        for (const result of data.results) {
+        // the API leaves out "results" if a start has no time at all
+        for (const result of data.results || []) {
             this.results.push(new Result(result));
         }
 
@@ -99,8 +100,8 @@ class Event {
         this.relay_distance = data.relay_distance;
         this.meeting = data.meeting;
         this.gender = data.gender;
-        this.style = new Style(data.style);
-        this.final = new EventFinal(data.final);
+        this.style = new Style(data.style || {});
+        this.final = new EventFinal(data.final || {});
     }
 
     getGender() {

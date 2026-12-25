@@ -28,6 +28,7 @@
         const vc = "laneVisible"
         const hc = "laneHiding"
 
+        let interval;
         let starts = new Map();
         let heat = {
             _id: "0",
@@ -54,7 +55,7 @@
 
         function receiveStarts(data) {
             console.log(data);
-            if (data.length > 0) {
+            if (data && data.length > 0) {
 
                 // if it is a new heat, clear all starts;
                 const newHeat = new Heat(data[0].heat);
@@ -64,27 +65,23 @@
                     starts = new Map();
                     console.log("new heat event: " + heat.event + "; heat: " + heat.number);
 
+                    clearInterval(interval);
                     interval = setInterval(clockTick, 10);
 
                     clearAllStarts();
 
-                    $('#event').html("WK " + heat.event + " - 00m Schwimmen alle");
-                    $('#heat').html("Lauf " + heat.number);
+                    $('#event').text("WK " + heat.event + " - 00m Schwimmen alle");
+                    $('#heat').text("Lauf " + heat.number);
 
                     setHeat(newHeat);
                     starts = new Map();
-                    hide();
                     console.log("new heat event: " + heat.event + "; heat: " + heat.number);
                 } else {
                     if (newHeat.finished_at.getTime() > heat.finished_at.getTime()) {
                         console.log("heat finished");
                         milliseconds = 0;
                         clearInterval(interval);
-                        show();
                         setHeat(newHeat);
-                        setTimeout(() => {
-                            hide();
-                        }, 10000);
                     }
                 }
 
@@ -101,12 +98,16 @@
 
 
         function clearStart(lane) {
-            $('#lane' + lane + '_number').html("-");
-            $('#lane' + lane + '_athlete').html("-");
-            $('#lane' + lane + '_year').html("-");
-            $('#lane' + lane + '_team').html("-");
-            $('#lane' + lane + '_meter').html("-");
-            $('#lane' + lane + '_time').html("-");
+            $('#lane' + lane + '_number').text("-");
+            $('#lane' + lane + '_athlete').text("-");
+            $('#lane' + lane + '_year').text("-");
+            $('#lane' + lane + '_team').text("-");
+            clearTime(lane);
+        }
+
+        function clearTime(lane) {
+            $('#lane' + lane + '_meter').text("-");
+            $('#lane' + lane + '_time').text("-").removeClass("registration");
         }
 
         function clearAllStarts() {
@@ -143,7 +144,7 @@
                 str += heat.max;
             }
 
-            $('#heat').html(str);
+            $('#heat').text(str);
         }
 
         function constructEvent() {
@@ -160,26 +161,31 @@
             str += " ";
             str += event.getGender();
 
-            $('#distance').html(str);
-            $('#event').html(event.number);
+            $('#distance').text(str);
+            $('#event').text(event.number);
         }
 
 
         function constructStart(start) {
-            $('#lane' + start.lane + '_number').html(start.lane);
-            $('#lane' + start.lane + '_athlete').html(start.athlete_name);
-            $('#lane' + start.lane + '_year').html(start.athlete_year);
-            $('#lane' + start.lane + '_team').html(start.athlete_team_name);
+            $('#lane' + start.lane + '_number').text(start.lane);
+            $('#lane' + start.lane + '_athlete').text(start.athlete_name ?? "");
+            $('#lane' + start.lane + '_year').text(start.athlete_year ?? "");
+            $('#lane' + start.lane + '_team').text(start.athlete_team_name ?? "");
 
             let time = $('#lane' + start.lane + '_time');
-            if (start.getMostRecentResult().result_type === "registration") {
-                $('#lane' + start.lane + '_meter').html("MZ");
+            const result = start.getMostRecentResult();
+            if (!result) {
+                clearTime(start.lane);
+                return;
+            }
+            if (result.result_type === "registration") {
+                $('#lane' + start.lane + '_meter').text("MZ");
                 time.addClass("registration");
             } else {
-                $('#lane' + start.lane + '_meter').html(start.getMostRecentResult().lap_meters);
+                $('#lane' + start.lane + '_meter').text(result.lap_meters);
                 time.removeClass("registration");
             }
-            time.html(Helper.durationToSwimTimeString(start.getMostRecentResult().time));
+            time.text(Helper.durationToSwimTimeString(result.time));
 
             //showLane(start.lane);
 
@@ -226,9 +232,9 @@
             const min = time.getMinutes();
             const sec = time.getSeconds();
             const mil = Math.round(time.getMilliseconds() / 10);
-            $('#min').html(("0" + min).substr(-2));
-            $('#sec').html(("0" + sec).substr(-2));
-            $('#mil').html(("0" + mil).substr(-2));
+            $('#min').text(("0" + min).substr(-2));
+            $('#sec').text(("0" + sec).substr(-2));
+            $('#mil').text(("0" + mil).substr(-2));
         }
 
         async function clockTick() {

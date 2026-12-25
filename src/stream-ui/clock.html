@@ -62,6 +62,7 @@
                     heat = newHeat;
                     starts = new Map();
                     console.log("new heat event: " + heat.event + "; heat: " + heat.number);
+                    clearInterval(interval);
                     interval = setInterval(clockTick, 10);
                 } else if (newHeat.finished_at.getTime() !== heat.finished_at.getTime()) {
                     console.log("heat finished");
@@ -79,9 +80,9 @@
             const min = time.getMinutes();
             const sec = time.getSeconds();
             const mil = Math.round(time.getMilliseconds() / 10);
-            $('#min').html(("0" + min).substr(-2));
-            $('#sec').html(("0" + sec).substr(-2));
-            $('#mil').html(("0" + mil).substr(-2));
+            $('#min').text(("0" + min).substr(-2));
+            $('#sec').text(("0" + sec).substr(-2));
+            $('#mil').text(("0" + mil).substr(-2));
         }
 
         async function clockTick() {

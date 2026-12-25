@@ -57,7 +57,7 @@
 
         function receiveStarts(data) {
             console.log(data);
-            if (data.length > 0) {
+            if (data && data.length > 0) {
 
                 // if it is a new heat, clear all starts;
                 const newHeat = new Heat(data[0].heat);
@@ -82,9 +82,9 @@
         }
 
         function constructStart(start) {
-            $('#lane' + start.lane + '_athlete').html(start.athlete_name);
-            $('#lane' + start.lane + '_year').html(start.athlete_year);
-            $('#lane' + start.lane + '_team').html(start.athlete_team_name);
+            $('#lane' + start.lane + '_athlete').text(start.athlete_name ?? "");
+            $('#lane' + start.lane + '_year').text(start.athlete_year ?? "");
+            $('#lane' + start.lane + '_team').text(start.athlete_team_name ?? "");
             const result = start.getMostRecentResult();
             if (!result) return;
 
@@ -95,8 +95,8 @@
                 return;
             }
 
-            $('#lane' + start.lane + '_distance').html(distanceString(result));
-            $('#lane' + start.lane + '_time').html(Helper.durationToSwimTimeString(result.time));
+            $('#lane' + start.lane + '_distance').text(distanceString(result));
+            $('#lane' + start.lane + '_time').text(Helper.durationToSwimTimeString(result.time));
 
             showLane(start.lane);
 
